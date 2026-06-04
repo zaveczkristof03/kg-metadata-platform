@@ -1,0 +1,11 @@
+Adatbázis neve;Forrás linkje;Adatbázis linkje(lightwave);Alanyok száma;Frekvencia(hz);Fókuszbetegségek;Annotáció típusa;Elvezetés(lead)
+MIT-BIH Arrhythmia Database;https://physionet.org/content/mitdb/1.0.0/;https://physionet.org/lightwave/?db=mitdb/1.0.0;47;360;Aritmia, kamrai extraszisztolé;Kardiológus által jelölt beat és ritmus;2
+QT Database;https://physionet.org/content/qtdb/1.0.0/;https://physionet.org/lightwave/?db=qtdb/1.0.0;105;250;QT-intervallum, repolarizáció;Hullámhatár annotáció;2
+PTB Diagnostic ECG Database;https://physionet.org/content/ptbdb/1.0.0/;https://physionet.org/lightwave/?db=ptbdb/1.0.0;290;1000;Miokardiális infarktus, egészséges kontroll;Diagnózis és rekord metaadat;15
+PTB-XL Database;https://physionet.org/content/ptb-xl/1.0.3/;https://physionet.org/lightwave/?db=ptb-xl/1.0.3;18869;500;Többcímkés EKG diagnosztika;Diagnosztikai címkék;12
+Long-Term AF Database;https://physionet.org/content/ltafdb/1.0.0/;https://physionet.org/lightwave/?db=ltafdb/1.0.0;84;128;Pitvarfibrilláció;Ritmus annotáció;2
+AF Termination Challenge Database;https://physionet.org/content/aftdb/1.0.0/;https://physionet.org/lightwave/?db=aftdb/1.0.0;80;128;Pitvarfibrilláció megszűnése;Ritmus és esemény annotáció;2
+INCART 12-lead Arrhythmia Database;https://physionet.org/content/incartdb/1.0.0/;https://physionet.org/lightwave/?db=incartdb/1.0.0;75;257;Aritmia, iszkémia;Beat annotáció;12
+BIDMC Congestive Heart Failure Database;https://physionet.org/content/chfdb/1.0.0/;https://physionet.org/lightwave/?db=chfdb/1.0.0;15;250;Pangásos szívelégtelenség;Rekord szintű diagnózis;2
+Fantasia Database;https://physionet.org/content/fantasia/1.0.0/;https://physionet.org/lightwave/?db=fantasia/1.0.0;40;250;Egészséges kontroll, autonóm szabályozás;Beat annotáció;2
+European ST-T Database;https://physionet.org/content/edb/1.0.0/;https://physionet.org/lightwave/?db=edb/1.0.0;79;250;ST-szakasz eltérés, iszkémia;ST-T esemény annotáció;2

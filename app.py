@@ -1,40 +1,80 @@
+"""ECG MetaData Explorer főoldal."""
+
+from __future__ import annotations
+
 import streamlit as st
-import pandas as pd
 
-# 1. ALAPBEÁLLÍTÁSOK ÉS ADATBETÖLTÉS
-st.set_page_config(page_title="EKG Metaadat Kereső", layout="wide")
-st.title("🫀 EKG Adatbázis Kereső Platform")
-
-df = pd.read_csv("ekg_adatbazis.csv", sep=";")
-
-# 2. OLDALSÁV (SIDEBAR) ÉS SZŰRŐK ÉPÍTÉSE
-st.sidebar.header("🔍 Keresési feltételek")
-
-# A) Legördülő menü a betegségekhez
-# Kigyűjtjük az összes egyedi betegséget az oszlopból
-betegsegek_listaja = df['Fókuszbetegségek'].unique()
-kivalasztott_betegseg = st.sidebar.multiselect("Válassz betegséget:", betegsegek_listaja)
-
-# B) Csúszka az alanyok számához
-min_alany = df['Alanyok száma'].min()
-max_alany = df['Alanyok száma'].max()
-kivalasztott_alany_szam = st.sidebar.slider(
-    "Minimum alanyok száma:", 
-    min_value=int(min_alany), 
-    max_value=int(max_alany), 
-    value=int(min_alany) # Alapértelmezetten a legkisebb értéken áll
+from components.filters import render_sidebar_filters
+from components.metrics import render_metric_cards, render_quality_indicators
+from components.ui import (
+    apply_page_config,
+    load_custom_css,
+    render_page_header,
+    render_sidebar_navigation,
+    render_theme_selector,
 )
+from services.data_loader import calculate_statistics, load_ecg_data, validate_data_quality
+from services.filtering import apply_filters
 
-# 3. A SZŰRÉSI LOGIKA (A motor közepe)
-szurt_df = df.copy() # Létrehozunk egy másolatot, hogy az eredeti adat ne sérüljön
 
-# Ha a felhasználó választott ki betegséget, akkor rászűrünk
-if kivalasztott_betegseg:
-    szurt_df = szurt_df[szurt_df['Fókuszbetegségek'].isin(kivalasztott_betegseg)]
+def main() -> None:
+    """Alkalmazás kezdőlapja rövid áttekintéssel."""
+    apply_page_config("Kezdőlap")
+    load_custom_css()
 
-# Rászűrünk a beállított minimum alany számra is
-szurt_df = szurt_df[szurt_df['Alanyok száma'] >= kivalasztott_alany_szam]
+    render_sidebar_navigation("Kezdőlap")
+    render_theme_selector()
 
-# 4. EREDMÉNYEK MEGJELENÍTÉSE
-st.subheader(f"Találatok száma: {len(szurt_df)}")
-st.dataframe(szurt_df)
+    data = load_ecg_data()
+    filters = render_sidebar_filters(data)
+    filtered_data = apply_filters(data, **filters)
+
+    render_quality_indicators(validate_data_quality(data))
+    render_page_header(
+        "ECG MetaData Explorer",
+        (
+            "Kutatói célú, magyar nyelvű metaadat portál nyilvánosan elérhető "
+            "EKG adatbázisok kereséséhez, szűréséhez, összehasonlításához és "
+            "interaktív LightWAVE alapú megjelenítéséhez."
+        ),
+    )
+
+    if data.empty:
+        st.error("A data/ekg_adatbazis.csv fájl nem található vagy nem olvasható.")
+        return
+
+    render_metric_cards(calculate_statistics(filtered_data))
+
+    st.markdown("### Kutatói munkafolyamat")
+    columns = st.columns(3)
+    cards = [
+        (
+            "Katalógus",
+            "Metaadat-tábla kereséssel, kattintható forráslinkekkel, exporttal és LightWAVE nézettel.",
+        ),
+        (
+            "Statisztikák",
+            "Interaktív Plotly dashboard alanyszám, frekvencia, betegségfókusz és annotáció szerint.",
+        ),
+        (
+            "Összehasonlítás",
+            "Legfeljebb három adatbázis egymás melletti vizsgálata radar és oszlopdiagramokkal.",
+        ),
+    ]
+    for column, (title, body) in zip(columns, cards, strict=True):
+        with column:
+            st.markdown(
+                f"""
+                <div class="info-card">
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.caption(f"Jelenlegi szűrés eredménye: {len(filtered_data)} adatbázis.")
+
+
+if __name__ == "__main__":
+    main()

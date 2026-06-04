@@ -1,0 +1,207 @@
+:root {
+    --medical-blue: #2563EB;
+    --medical-purple: #7C3AED;
+    --medical-green: #10B981;
+    --medical-navy: #0B1220;
+    --panel-dark: rgba(15, 23, 42, 0.84);
+    --panel-light: rgba(255, 255, 255, 0.86);
+    --border-dark: rgba(148, 163, 184, 0.18);
+    --border-light: rgba(15, 23, 42, 0.12);
+}
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(circle at 18% 0%, rgba(37, 99, 235, 0.18), transparent 26%),
+        linear-gradient(135deg, #0B1220 0%, #111827 48%, #172033 100%);
+}
+
+[data-testid="stSidebar"] {
+    background: rgba(8, 13, 26, 0.92);
+    border-right: 1px solid var(--border-dark);
+}
+
+.theme-light ~ [data-testid="stAppViewContainer"],
+body:has(.theme-light) [data-testid="stAppViewContainer"] {
+    background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 46%, #ECFDF5 100%);
+}
+
+body:has(.theme-light) [data-testid="stSidebar"] {
+    background: rgba(248, 250, 252, 0.94);
+}
+
+.page-header {
+    padding: 1.2rem 0 1.6rem;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    margin: 0.15rem 0 0.55rem;
+    letter-spacing: 0;
+    color: #F8FAFC;
+}
+
+.page-header p {
+    color: #CBD5E1;
+    max-width: 980px;
+    font-size: 1.03rem;
+}
+
+body:has(.theme-light) .page-header h1,
+body:has(.theme-light) .detail-card h3 {
+    color: #0F172A;
+}
+
+body:has(.theme-light) .page-header p,
+body:has(.theme-light) .detail-card p {
+    color: #475569;
+}
+
+.eyebrow {
+    color: #93C5FD;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.metric-card,
+.detail-card,
+.info-card {
+    background: var(--panel-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+}
+
+body:has(.theme-light) .metric-card,
+body:has(.theme-light) .detail-card,
+body:has(.theme-light) .info-card {
+    background: var(--panel-light);
+    border-color: var(--border-light);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.10);
+}
+
+.metric-card {
+    min-height: 132px;
+    padding: 1rem;
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.metric-card:hover,
+.info-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(96, 165, 250, 0.45);
+}
+
+.metric-card span,
+.detail-grid span {
+    color: #94A3B8;
+    display: block;
+    font-size: 0.78rem;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+}
+
+.metric-card strong {
+    color: #FFFFFF;
+    display: block;
+    font-size: 2rem;
+    line-height: 1.15;
+}
+
+.metric-card p {
+    color: #CBD5E1;
+    margin: 0.55rem 0 0;
+}
+
+body:has(.theme-light) .metric-card strong,
+body:has(.theme-light) .detail-grid strong {
+    color: #0F172A;
+}
+
+body:has(.theme-light) .metric-card p {
+    color: #475569;
+}
+
+.detail-card {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
+    margin: 1rem 0;
+    padding: 1.2rem;
+}
+
+.detail-card h3 {
+    color: #FFFFFF;
+    font-size: 1.45rem;
+    margin: 0.3rem 0;
+}
+
+.detail-card p {
+    color: #CBD5E1;
+    margin: 0;
+}
+
+.detail-grid {
+    display: grid;
+    gap: 0.7rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-grid div {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px;
+    padding: 0.8rem;
+}
+
+.detail-grid strong {
+    color: #FFFFFF;
+    font-size: 0.96rem;
+}
+
+.info-card {
+    min-height: 170px;
+    padding: 1rem;
+}
+
+.info-card h3 {
+    color: #F8FAFC;
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+}
+
+.info-card p,
+.info-card li {
+    color: #CBD5E1;
+}
+
+body:has(.theme-light) .info-card h3 {
+    color: #0F172A;
+}
+
+body:has(.theme-light) .info-card p,
+body:has(.theme-light) .info-card li {
+    color: #475569;
+}
+
+.stDownloadButton button,
+.stButton button,
+.stLinkButton a {
+    border-radius: 8px !important;
+}
+
+iframe {
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+    border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+    .detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
